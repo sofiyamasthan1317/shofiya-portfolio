@@ -1,26 +1,335 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Color tokens ───────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand */
+  --primary: oklch(0.55 0.22 264);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.65 0.18 300);
+  --secondary-foreground: oklch(0.98 0 0);
+  --accent: oklch(0.72 0.2 180);
+  --accent-foreground: oklch(0.1 0 0);
+
+  /* Surface */
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.13 0 0);
+  --surface: oklch(0.96 0 0);
+  --surface-foreground: oklch(0.2 0 0);
+
+  /* Text */
+  --text-primary: oklch(0.13 0 0);
+  --text-secondary: oklch(0.45 0 0);
+
+  /* UI */
+  --border: oklch(0.88 0 0);
+  --input: oklch(0.88 0 0);
+  --ring: oklch(0.55 0.22 264 / 40%);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+
+  /* Semantic */
+  --success: oklch(0.6 0.18 145);
+  --success-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.75 0.18 75);
+  --warning-foreground: oklch(0.15 0 0);
+  --error: oklch(0.577 0.245 27.325);
+  --error-foreground: oklch(0.98 0 0);
+
+  /* shadcn compat */
+  --card: oklch(0.99 0 0);
+  --card-foreground: oklch(0.13 0 0);
+  --popover: oklch(0.99 0 0);
+  --popover-foreground: oklch(0.13 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --radius: 0.625rem;
+
+  /* Spacing (8px base) */
+  --space-1: 0.5rem;   /* 8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2rem;     /* 32px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-10: 5rem;    /* 80px */
+  --space-12: 6rem;    /* 96px */
+  --space-16: 8rem;    /* 128px */
+
+  --navbar-height: 4rem;        /* 64px */
+  --container-max: 72rem;       /* 1152px */
+  --section-padding-y: 4rem;    /* 64px */
+  --section-padding-y-lg: 5.5rem; /* 88px */
+  --card-padding: 1.5rem;       /* 24px */
+  --grid-gap: 1.5rem;           /* 24px */
+  --footer-padding-y: 3rem;     /* 48px */
+
+  /* Radius tokens */
+  --radius-sm: 0.375rem;  /* 6px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 1rem;      /* 16px */
+  --radius-2xl: 1.5rem;   /* 24px */
+  --radius-full: 9999px;
+
+  /* Shadow tokens */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.07);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+  --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
+.dark {
+  /* Brand */
+  --primary: #6366F1;
+  --primary-foreground: #F8FAFC;
+  --secondary: #8B5CF6;
+  --secondary-foreground: #F8FAFC;
+  --accent: #06B6D4;
+  --accent-foreground: #09090B;
+
+  /* Surface */
+  --background: #09090B;
+  --foreground: #F8FAFC;
+  --surface: #111827;
+  --surface-foreground: #F8FAFC;
+
+  /* Text */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+
+  /* UI */
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: rgba(99, 102, 241, 0.4);
+  --muted: #111827;
+  --muted-foreground: #94A3B8;
+
+  /* Semantic */
+  --success: oklch(0.65 0.18 145);
+  --success-foreground: oklch(0.1 0 0);
+  --warning: oklch(0.78 0.18 75);
+  --warning-foreground: oklch(0.1 0 0);
+  --error: oklch(0.704 0.191 22.216);
+  --error-foreground: oklch(0.1 0 0);
+
+  /* shadcn compat */
+  --card: #111827;
+  --card-foreground: #F8FAFC;
+  --popover: #111827;
+  --popover-foreground: #F8FAFC;
+  --destructive: oklch(0.704 0.191 22.216);
+
+  /* Shadows (darker bg needs subtler shadows) */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+}
+
+/* ─── Tailwind theme bridge ──────────────────────────────────────────────── */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-error: var(--error);
+  --color-error-foreground: var(--error-foreground);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-fira-code);
+  --font-heading: var(--font-manrope);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-full: var(--radius-full);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-hover: var(--shadow-hover);
+
+  /* Breakpoints */
+  --breakpoint-xs: 375px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ─── Base styles ────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  /* Focus visible — keyboard accessible */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply rounded-full bg-border; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── Typography utilities ───────────────────────────────────────────────── */
+@layer utilities {
+  /* Hero Title — largest display text */
+  .text-hero-title {
+    @apply font-heading text-5xl font-bold leading-[1.1] tracking-tight
+           sm:text-6xl md:text-7xl lg:text-8xl;
+  }
+
+  /* Hero Subtitle */
+  .text-hero-subtitle {
+    @apply text-xl font-normal leading-relaxed text-text-secondary
+           sm:text-2xl md:text-3xl;
+  }
+
+  /* Page Title */
+  .text-page-title {
+    @apply font-heading text-4xl font-bold leading-tight tracking-tight
+           sm:text-5xl md:text-6xl;
+  }
+
+  /* Section Title */
+  .text-section-title {
+    @apply font-heading text-2xl font-semibold leading-snug tracking-tight
+           sm:text-3xl md:text-4xl;
+  }
+
+  /* Card Title */
+  .text-card-title {
+    @apply font-heading text-lg font-semibold leading-snug;
+  }
+
+  /* Body Large */
+  .text-body-lg {
+    @apply text-lg leading-relaxed text-text-secondary;
+  }
+
+  /* Body */
+  .text-body {
+    @apply text-base leading-relaxed text-text-secondary;
+  }
+
+  /* Caption */
+  .text-caption {
+    @apply text-sm leading-normal text-muted-foreground;
+  }
+
+  /* Small Text */
+  .text-small {
+    @apply text-xs leading-normal text-muted-foreground;
+  }
+
+  /* ─── Layout utilities ─────────────────────────────────────────────────── */
+  .container-section {
+    @apply mx-auto max-w-7xl px-6 lg:px-10 w-full;
+  }
+
+  .section-spacing {
+    @apply py-5 md:py-16 lg:py-24;
+  }
+
+  .section-header-spacing {
+    @apply mb-8 md:mb-12 lg:mb-16;
+  }
+
+  /* ─── Shadow utilities ─────────────────────────────────────────────────── */
+  .shadow-design-sm   { box-shadow: var(--shadow-sm); }
+  .shadow-design-md   { box-shadow: var(--shadow-md); }
+  .shadow-design-lg   { box-shadow: var(--shadow-lg); }
+  .shadow-design-hover { box-shadow: var(--shadow-hover); }
+
+  /* ─── Card utilities ───────────────────────────────────────────────────── */
+  .card-base {
+    @apply rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md transition-all duration-300;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-primary/30;
+  }
+  .hover-lift:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .card-glow::after {
+    content: '';
+    @apply absolute inset-0 -z-10 bg-gradient-to-r from-primary/5 to-secondary/5 opacity-0 transition-opacity duration-300 pointer-events-none;
+  }
+
+  .card-glow:hover::after {
+    @apply opacity-100;
+  }
+
+  /* ─── Gradient text ────────────────────────────────────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  /* ─── Hero background ────────────────────────────────────────────────────── */
+  .hero-grid-bg {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* ─── Semantic color utilities ─────────────────────────────────────────── */
+  .text-success { color: var(--success); }
+  .text-warning { color: var(--warning); }
+  .text-error   { color: var(--error); }
+  .bg-success   { background-color: var(--success); }
+  .bg-warning   { background-color: var(--warning); }
+  .bg-error     { background-color: var(--error); }
 }

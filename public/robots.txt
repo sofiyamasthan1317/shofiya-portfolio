@@ -1,0 +1,13 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://yourportfolio.vercel.app/sitemap.xml
+
+# Crawl-delay (optional, adjust based on your server capacity)
+# Crawl-delay: 10
+
+# Disallow specific paths (if needed)
+# Disallow: /admin/
+# Disallow: /private/
