@@ -236,7 +236,7 @@ export const CONTACT_DATA: ContactData = {
 
   info: {
     email: 'sofiyamasthan1317@gmail.com',
-    phone: '+91 996296648',
+    phone: '+91 9962926648',
     location: 'Chennai, Tamil Nadu, India',
     availability: 'Available for new opportunities'
   },
