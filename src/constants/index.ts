@@ -5,8 +5,8 @@ export const SITE_CONFIG = {
   title: 'Full-Stack Developer',
   description:
     'Personal portfolio of a full-stack developer building modern web experiences.',
-  url: 'https://yourportfolio.dev',
-  email: 'hello@yourportfolio.dev',
+  url: 'https://shofiya-portfolio.vercel.app/',
+  email: 'hello@shofiya-portfolio.vercel.app/',
   keywords: [
     'full-stack developer',
     'web development',
