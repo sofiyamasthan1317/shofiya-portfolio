@@ -101,7 +101,7 @@ export function Navbar() {
           <div className="hidden items-center gap-2 md:flex">
             <ThemeToggle />
             <a
-              href="/resume.pdf"
+              href='/documents/Shofiya_M_Resume.pdf'
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ size: 'sm' }), 'ml-1')}

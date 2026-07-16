@@ -23,7 +23,7 @@ export const HERO_DATA: HeroData = {
 
   role: 'Full Stack Developer',
 
-  resumeUrl: '/resume.pdf',
+  resumeUrl: '/documents/Shofiya_M_Resume.pdf',
 
   projectsHref: '/#projects',
 

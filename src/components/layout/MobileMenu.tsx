@@ -95,7 +95,7 @@ export function MobileMenu({ open, onClose, activeSection, onNavClick }: MobileM
             <div className="flex items-center justify-between border-t border-border px-6 py-4">
               <ThemeToggle variant="segmented" />
               <a
-                href="/resume.pdf"
+                href='/documents/Shofiya_M_Resume.pdf'
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"

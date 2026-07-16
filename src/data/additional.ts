@@ -271,6 +271,7 @@ export const RESUME_DATA = {
   badge: 'Resume',
   heading: 'Professional Resume',
   description: 'Download my complete resume for a detailed overview of my experience, skills, and qualifications.',
-  downloadUrl: '/resume.pdf',
-  viewUrl: '/resume'
+  downloadUrl: '/documents/Shofiya_M_Resume.pdf',
+  viewUrl: '/documents/Shofiya_M_Resume.pdf',
+  previewImage: '/images/Shofiya_M_Resume.webp'
 }

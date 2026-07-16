@@ -1,7 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Download, Eye, FileText } from 'lucide-react'
+
 import { fadeUp, staggerContainer, viewportOnce } from '@/lib/animations'
 import { SectionHeader } from './SectionHeader'
 import { cn } from '@/lib/utils'
@@ -13,12 +15,17 @@ interface ResumeSectionProps {
     description: string
     downloadUrl: string
     viewUrl: string
+    previewImage: string
   }
 }
 
 export function ResumeSection({ data }: ResumeSectionProps) {
   return (
-    <section aria-label="Resume" className="py-12">
+    <section
+      id="resume"
+      aria-label="Resume"
+      className="py-20"
+    >
       <SectionHeader
         badge={data.badge}
         heading={data.heading}
@@ -30,92 +37,80 @@ export function ResumeSection({ data }: ResumeSectionProps) {
         initial="hidden"
         whileInView="visible"
         viewport={viewportOnce}
-        className="flex flex-col items-center"
+        className="mx-auto flex max-w-5xl flex-col items-center"
       >
-        {/* Resume preview placeholder */}
-        <motion.div
+        {/* Resume Preview */}
+        {/* Resume Preview */}
+        <motion.a
           variants={fadeUp}
+          href={data.viewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className={cn(
-            'relative mb-8 w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-muted/30',
-            'shadow-design-lg'
+            'group relative mb-10 block w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-background shadow-design-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl'
           )}
         >
-          {/* Preview header */}
-          <div className="border-b border-border bg-background p-4">
+          {/* Header */}
+          <div className="flex items-center justify-between border-b border-border bg-background px-5 py-4">
             <div className="flex items-center gap-2">
-              <FileText size={16} className="text-primary" />
-              <span className="text-sm font-medium text-foreground">Resume Preview</span>
+              <FileText size={18} className="text-primary" />
+              <span className="font-medium">Resume Preview</span>
             </div>
+            <span className="text-xs text-muted-foreground">Click to view full PDF</span>
           </div>
 
-          {/* Preview content */}
-          <div className="p-8">
-            <div className="space-y-6">
-              {/* Header section */}
-              <div className="text-center">
-                <div className="h-8 w-48 mx-auto bg-muted rounded" />
-                <div className="mt-2 h-4 w-32 mx-auto bg-muted rounded" />
-              </div>
-
-              {/* Content sections */}
-              <div className="space-y-4">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="space-y-2">
-                    <div className="h-4 w-24 bg-muted rounded" />
-                    <div className="h-3 w-full bg-muted/50 rounded" />
-                    <div className="h-3 w-3/4 bg-muted/50 rounded" />
-                  </div>
-                ))}
-              </div>
-
-              {/* Skills section */}
-              <div>
-                <div className="h-4 w-20 bg-muted rounded mb-3" />
-                <div className="flex flex-wrap gap-2">
-                  {[1, 2, 3, 4, 5, 6].map((i) => (
-                    <div key={i} className="h-6 w-16 bg-muted/50 rounded" />
-                  ))}
-                </div>
-              </div>
-            </div>
+          {/* Resume Image */}
+          <div className="relative w-full bg-background">
+            <Image
+              src={data.previewImage}
+              alt="Resume Preview"
+              width={2550}
+              height={3000}
+              priority
+              className="h-auto w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+            />
           </div>
 
-          {/* Watermark */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="text-6xl font-bold text-muted/10 rotate-12">PREVIEW</div>
-          </div>
-        </motion.div>
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/5" />
+        </motion.a>
 
-        {/* Action buttons */}
+        {/* Buttons */}
         <motion.div
           variants={fadeUp}
           className="flex flex-wrap justify-center gap-4"
         >
           <a
             href={data.downloadUrl}
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-            aria-label="Download resume"
+            download
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-primary/90"
           >
-            <Download size={16} />
-            Download Resume (PDF)
+            <Download size={18} />
+            Download Resume
           </a>
+
           <a
             href={data.viewUrl}
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-6 py-3 text-sm font-medium text-foreground hover:bg-muted transition-colors"
-            aria-label="View resume online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-6 py-3 font-medium transition-all duration-300 hover:-translate-y-1 hover:bg-muted"
           >
-            <Eye size={16} />
-            View Online
+            <Eye size={18} />
+            View Full Resume
           </a>
         </motion.div>
 
         <motion.p
           variants={fadeUp}
-          className="mt-6 text-center text-xs text-muted-foreground"
+          className="mt-6 text-sm text-muted-foreground"
         >
-          Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+          Last updated:{' '}
+          {new Date().toLocaleDateString('en-US', {
+            month: 'long',
+            year: 'numeric',
+          })}
         </motion.p>
       </motion.div>
-    </section>
+    </section >
   )
 }
